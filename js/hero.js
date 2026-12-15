@@ -1,10 +1,12 @@
 // Первый экран: фото лица, под курсором «жидкими» пятнами с рваным краем
 // проступает второе фото — по мотивам landonorris.com, но в 2D (WebGL).
 // Каждое интро — отдельная секция .hero; запускается вызовом HeroIntro.mount(секция), когда её впервые показывают.
-// Цвет надувных букв задаёт data-palette: "fur" — белый мех с золотым кантом, "velvet" — зелёный бархат с жёлтым кантом.
+// Цвет надувных букв задаёт data-palette: "fur" — белый мех с золотым кантом, "velvet" — зелёный бархат с жёлтым кантом, "rose" — глянцевый розовый с золотым кантом (свадьба).
 const PALETTES = {
   velvet: { deep: [0.008, 0.055, 0.035], mid: [0.04, 0.31, 0.19], lite: [0.5, 0.88, 0.66],
             yd: [0.34, 0.2, 0.02], ym: [0.95, 0.7, 0.16], yl: [1.0, 0.95, 0.68], spec: [16, 0.7], fib: [0.88, 0.16, 0.08] },
+  rose:   { deep: [0.3, 0.01, 0.1], mid: [0.95, 0.24, 0.52], lite: [1.0, 0.72, 0.86],
+            yd: [0.36, 0.2, 0.02], ym: [0.98, 0.74, 0.22], yl: [1.0, 0.96, 0.74], spec: [20, 1.0], fib: [1.0, 0.0, 0.0] },
   fur:    { deep: [0.46, 0.41, 0.41], mid: [0.93, 0.91, 0.89], lite: [0.32, 0.31, 0.3],
             yd: [0.3, 0.18, 0.04], ym: [0.8, 0.58, 0.22], yl: [1.0, 0.94, 0.74], spec: [22, 0.95], fib: [0.8, 0.26, 0.1] }
 };
@@ -147,6 +149,8 @@ window.HeroIntro = { mount(hero){
     g.imageSmoothingQuality = 'high';
     const iw = base.naturalWidth, ih = base.naturalHeight;
     g.fillStyle = sampleBg(base); g.fillRect(0, 0, W, H);
+    // data-plain-bg — фон вокруг фото просто заливаем цветом фона фото (белая студия), без полос
+    if (hero.hasAttribute('data-plain-bg')) return c;
     // data-pleats="x0,x1,y0,y1" — кусок фото с ровными вертикальными складками занавеса (доли ширины/высоты).
     // Его вытягиваем на всю высоту и повторяем зеркально — занавес по бокам получается ровным, без волн.
     if (hero.dataset.pleats) {
@@ -239,6 +243,17 @@ window.HeroIntro = { mount(hero){
     const c = document.createElement('canvas');
     c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
     const g = c.getContext('2d');
+    // data-reveal-bg — свой фон у второго фото по всему экрану (свадьба: белая студия → тёмный фон с золотым светом)
+    if (withBackdrop && img === reveal && hero.dataset.revealBg) {
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      g.fillStyle = hero.dataset.revealBg; g.fillRect(0, 0, W, H);
+      const gx = rect.x + rect.w * 0.55, gy = rect.y + rect.h * 0.42, gr = g.createRadialGradient(gx, gy, 0, gx, gy, Math.max(W, H) * 0.75);
+      gr.addColorStop(0, 'rgba(160,110,32,.55)'); gr.addColorStop(1, 'rgba(160,110,32,0)');
+      g.fillStyle = gr; g.fillRect(0, 0, W, H);
+      g.setTransform(1, 0, 0, 1, 0, 0);
+      g.drawImage(fadedPhoto(img), 0, 0);
+      return c;
+    }
     if (withBackdrop && backdrop) {
       g.drawImage(backdrop, 0, 0);
       if (cutout && hero.hasAttribute('data-clean-bg')) {
@@ -415,7 +430,7 @@ window.HeroIntro = { mount(hero){
           vec3 Lc = normalize(vec3((uPtr - uv) * vec2(uRes.x / uRes.y, 1.0) * 3.0, 0.55));
           vec3 L = normalize(mix(normalize(vec3(-0.45, 0.6, 0.7)), Lc, uPtrOn));
           vec3 c;
-          if (uArt > 0.5 && isBtn < 0.5) {
+          if (uArt > 0.5 && isBtn < 0.5 && (uArt < 1.5 || texture2D(uL3, uvL).a > 0.5)) {
             // готовые буквы с картинки: свой цвет, блик за курсором и искра, что пробегает по льду
             c = texture2D(uL3, uvL).rgb;
             float glint = pow(max(dot(reflect(-L, N), vec3(0.0, 0.0, 1.0)), 0.0), 14.0);
@@ -533,7 +548,7 @@ window.HeroIntro = { mount(hero){
       gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
       upload(4, texL1, letters[0]); upload(5, texL2, letters[1]);
       if (letters[2]) upload(6, texL3, letters[2]);
-      gl.uniform1f(uniforms.uArt, letters[2] ? 1 : 0);
+      gl.uniform1f(uniforms.uArt, letters[2] ? (letters.mixed ? 2 : 1) : 0);   // 2 — картинка только там, где кольца
       gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
       gl.uniform1f(uniforms.uBtnIdx, letters.btnIdx);
       gl.uniform2f(uniforms.uLRes, letters[0].width, letters[0].height);
@@ -547,11 +562,20 @@ window.HeroIntro = { mount(hero){
   const words = (hero.dataset.words || '').split(',').map(w => w.trim()).filter(Boolean);
   // шрифт надувных букв: по умолчанию круглый Bagel Fat One, data-font — свой (например, жирный Oswald)
   const FONT = hero.dataset.font ? `"${hero.dataset.font}", "Arial Narrow", "Arial Black", sans-serif` : '"Bagel Fat One", "Baloo 2", "Arial Rounded MT Bold", "Arial Black", sans-serif';
-  const FONT_W = hero.dataset.font ? 700 : 400, FONT_LS = hero.dataset.font ? .01 : -.06;
-  // data-word-art — картинка с готовыми словами на чёрном фоне (например, ледяные буквы) вместо шрифта;
+  const FONT_W = hero.dataset.fontWeight || (hero.dataset.font ? 700 : 400), FONT_LS = hero.dataset.font ? .01 : -.06;
+  // data-word-art — картинка с готовыми словами на чёрном или прозрачном фоне (ледяные буквы, кольца «007») вместо шрифта;
   // data-word-boxes — где на ней слова: "x0 y0 x1 y1; ..." в пикселях, в том же порядке, что data-words
   const ART_H = 0.9;   // высота слова-картинки в долях кегля
   let wordArt = null;
+  // data-ring-art — картинка (с прозрачным фоном), которая встаёт в слово вместо букв data-ring-text
+  // (свадьба: слово «007» — сцепленные кольца и серебряная семёрка с фото). Остальные буквы — шрифтом.
+  let ringArt = null;
+  const RING_TEXT = hero.dataset.ringText || 'O O', RING_H = parseFloat(hero.dataset.ringH) || 0.8;
+  const ringW = size => ringArt ? RING_H * size * ringArt.width / ringArt.height : 0;
+  // ширина слова с учётом колец
+  const textW = (g, wd, size) => ringArt && wd.includes(RING_TEXT)
+    ? g.measureText(wd.replace(RING_TEXT, '')).width + ringW(size) + size * 0.08
+    : g.measureText(wd).width;
   function cutWords(img){
     const boxes = (hero.dataset.wordBoxes || '').split(';').map(b => b.trim().split(/[\s,]+/).map(Number)).filter(b => b.length === 4);
     if (!img || boxes.length !== words.length) return null;
@@ -559,6 +583,8 @@ window.HeroIntro = { mount(hero){
       const w = x1 - x0, h = y1 - y0, c = document.createElement('canvas'); c.width = w; c.height = h;
       const g = c.getContext('2d'); g.drawImage(img, -x0, -y0);
       const im = g.getImageData(0, 0, w, h), d = im.data;
+      // картинка уже с прозрачным фоном (PNG/WebP с альфой) — берём как есть
+      for (let i = 3; i < d.length; i += 4 * 97) if (d[i] < 250) return c;
       // чёрный фон → прозрачность: чем темнее пиксель, тем прозрачнее; цвет «вытягиваем» обратно
       for (let i = 0; i < d.length; i += 4) {
         const a = Math.min(1, Math.max(0, (Math.max(d[i], d[i + 1], d[i + 2]) / 255 - 0.05) / 0.3));
@@ -603,13 +629,14 @@ window.HeroIntro = { mount(hero){
     const bottom = H - gutter - (portrait && playBtn ? 58 + 40 : 0);   // место под кнопку PLAY
     setFont(g, 100);
     const unit = wordArt ? wordArt.map(a => a.width / a.height * ART_H + 0.04)
-                         : words.map(wd => g.measureText(wd).width / 100 + 0.1);   // + запас на «надувание»
+                         : words.map(wd => textW(g, wd, 100) / 100 + 0.1);   // + запас на «надувание»
     const grid = (mask || maskReveal) ? personGrid(4, frontY) : { free: () => true, cover: () => 0 };
     // на телефоне голова занимает почти всю ширину — разрешаем ей закрывать буквы чуть сильнее
     const LH = 0.9, CAP = 0.8, GAP = 0.32, VIS = portrait ? 0.6 : 0.7;
     const pairs = [], stack = words.map((_, i) => [i]), one = [words.map((_, i) => i)];
     for (let i = 0; i < words.length; i += 2) pairs.push([i, i + 1].filter(j => j < words.length));
-    const modes = [
+    // data-stack — каждое слово своей строкой (свадьба: SHOW / MAX / 007 / GO ON)
+    const modes = hero.hasAttribute('data-stack') ? [[stack, 'center'], [stack, 'left'], [stack, 'right']] : [
       [pairs, 'center'], [pairs, 'split'], [stack, 'zigzag'], [stack, 'left'], [stack, 'right'], [stack, 'center'], [one, 'center']
     ];
     const layout = (rows, align, fs, y) => {
@@ -831,10 +858,20 @@ window.HeroIntro = { mount(hero){
         shapes.push({ art: a, x: it.x + fs * 0.02, y: it.y, w: a.width / a.height * hh, h: hh });
         return;
       }
-      const x0 = it.x + fs * 0.05;                               // половина запаса на «надувание»
-      [...it.text].forEach((ch, ci) => {
-        if (ch.trim()) shapes.push({ ch, x: x0 + m.measureText(it.text.slice(0, ci)).width, y: it.y });
-      });
+      const txt = it.text, ri = ringArt ? txt.indexOf(RING_TEXT) : -1;
+      let base = it.x + fs * 0.05, seg = 0;                      // половина запаса на «надувание»
+      for (let ci = 0; ci < txt.length;) {
+        if (ci === ri) {                                         // кольца вместо букв
+          base += m.measureText(txt.slice(seg, ci)).width + fs * 0.02;
+          const hh = RING_H * fs, ww = ringW(fs);
+          shapes.push({ art: ringArt, x: base, y: it.y - fs * 0.04, w: ww, h: hh });
+          base += ww + fs * 0.06; ci += RING_TEXT.length; seg = ci;
+          continue;
+        }
+        const ch = txt[ci];
+        if (ch.trim()) shapes.push({ ch, x: base + m.measureText(txt.slice(seg, ci)).width, y: it.y });
+        ci++;
+      }
     });
     glyphCount = shapes.length;
     const pr = placePlay(spot);
@@ -921,13 +958,13 @@ window.HeroIntro = { mount(hero){
       t2.data[o + 3] = IDX[i];                                                // номер буквы
     }
     const out = [t1, t2];
-    if (wordArt) {                                              // цвет букв с картинки
+    if (wordArt || shapes.some(sh => sh.art)) {                  // цвет букв с картинки (и колец)
       const colC = mk(), cx = colC.getContext('2d');
       cx.setTransform(ls, 0, 0, ls, 0, 0);
       shapes.forEach(sh => sh.art && drawShape(cx, sh));
       out.push(colC);
     }
-    out.spot = spot; out.btnIdx = btnIdx;
+    out.spot = spot; out.btnIdx = btnIdx; out.mixed = !wordArt;
     return out;
   }
 
@@ -1045,9 +1082,9 @@ window.HeroIntro = { mount(hero){
   }
 
   const optional = src => src ? load(src).catch(() => null) : null;
-  Promise.all([load(hero.dataset.base), optional(hero.dataset.reveal), optional(hero.dataset.mask), optional(hero.dataset.maskReveal), optional(hero.dataset.wordArt)])
-    .then(async ([b, r, mk, mr, art]) => {
-      base = b; reveal = r; mask = mk; maskReveal = mr; wordArt = cutWords(art);
+  Promise.all([load(hero.dataset.base), optional(hero.dataset.reveal), optional(hero.dataset.mask), optional(hero.dataset.maskReveal), optional(hero.dataset.wordArt), optional(hero.dataset.ringArt)])
+    .then(async ([b, r, mk, mr, art, ring]) => {
+      base = b; reveal = r; mask = mk; maskReveal = mr; wordArt = cutWords(art); ringArt = ring;
       if (words.length && !wordArt && document.fonts) await document.fonts.load(`${FONT_W} 100px ${FONT}`).catch(() => {});
       if (!gl) throw new Error('WebGL недоступен');
       initGL();
