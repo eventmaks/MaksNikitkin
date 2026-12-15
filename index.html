@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Собери свой вечер</title><meta name="description" content="Пройдите четыре уровня и соберите программу вечера для вашей команды."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23263e32'/%3E%3Ctext x='20' y='29' text-anchor='middle' fill='white' font-size='28' font-family='serif'%3EМ%3C/text%3E%3C/svg%3E"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Oswald:wght@500;700&family=Bagel+Fat+One&family=Baloo+2:wght@800&display=swap"><style>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Собери свой вечер</title><meta name="description" content="Пройдите четыре уровня и соберите программу вечера для вашей команды."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23263e32'/%3E%3Ctext x='20' y='29' text-anchor='middle' fill='white' font-size='28' font-family='serif'%3EМ%3C/text%3E%3C/svg%3E"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Oswald:wght@500;700&family=Bagel+Fat+One&family=Baloo+2:wght@800&family=Shrikhand&display=swap"><style>
 /* «Новогодняя сцена»: тёмный театр, бордовый бархат, золото гирлянд. Карточки — афиши на сцене. */
 :root{
   --bg:#0c0406;          /* темнота зала */
@@ -94,39 +94,71 @@ body:not(.ny) #garland{display:none}
 body:not(.ny) main{padding-top:32px}
 .format-option{display:flex;align-items:center;gap:12px;transition:border-color .2s,box-shadow .2s,transform .2s}
 .format-list{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
-/* ===== Выбор формата: космос с вращающейся Землёй (js: COSMOS, Three.js) и огромные слова, собирающиеся из случайных букв ===== */
-#cosmos{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0;transition:opacity .6s}
-body.cosmos-on #cosmos{opacity:1}
-body.cosmos-on>footer{display:none}
-body.cosmos-on #scene,body.cosmos-on #scene-bg{opacity:0}
-.cosmos-screen{position:fixed;left:0;right:0;top:var(--hdr,57px);bottom:0;z-index:1;pointer-events:none;text-align:center;user-select:none;-webkit-user-select:none;touch-action:pan-y}
-.cosmos-screen button{pointer-events:auto}
-.cosmos-back{position:absolute;left:max(16px,env(safe-area-inset-left,0px));top:14px}
-.cosmos-step{display:flex;align-items:center;justify-content:center;gap:10px;margin:0;font:500 13px/1.2 "Oswald",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--text)}
-.cosmos-step b{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:rgb(var(--tint));color:#1a0a04;font-size:13px;letter-spacing:0}
-.cosmos-count{position:absolute;left:max(20px,env(safe-area-inset-left,0px));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-start;font-family:"Oswald",sans-serif;color:var(--muted)}
-.cosmos-count b{font-size:40px;line-height:1;color:var(--text);font-weight:700}
-.cosmos-word{position:absolute;left:12px;right:12px;top:44%;transform:translateY(-50%);margin:0;font:700 var(--wfs,150px)/.9 "Oswald","Arial Narrow",sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:#fff;-webkit-text-fill-color:#fff;background:none;mix-blend-mode:difference;white-space:pre-line;overflow-wrap:anywhere;text-wrap:balance}
-.cosmos-desc{position:absolute;left:0;right:0;top:calc(44% + var(--wh,80px)/2 + 18px);margin:0 auto;max-width:520px;padding:0 20px;font-size:16px;color:var(--text);opacity:.85}
-.cosmos-bottom{position:absolute;left:0;right:0;bottom:max(16px,env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 12px}
-.cosmos-top{position:absolute;left:0;right:0;top:14px;display:flex;flex-direction:column;align-items:center;gap:12px;padding:0 12px}
-.cosmos-chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:1000px}
-.cosmos-chip{display:inline-flex;align-items:center;justify-content:center;border:1.5px solid rgba(255,255,255,.3);border-radius:999px;background:rgba(10,4,6,.72);color:#fff;padding:11px 18px;font:700 16px/1 "Oswald",sans-serif;letter-spacing:.06em;text-transform:uppercase;transition:background .2s,border-color .2s,transform .15s}
-.cosmos-chip:active{transform:scale(.96)}
-.cosmos-chip:hover{color:var(--text);border-color:rgba(var(--tint),.7)}
-.cosmos-chip[aria-selected="true"]{color:#1a0a04;background:rgb(var(--tint));border-color:rgb(var(--tint));box-shadow:0 0 20px rgba(var(--tint),.55)}
-.cosmos-go{min-width:280px;font-size:17px;padding:16px 28px;border-radius:999px}
-.cosmos-screen .cosmos-word,.cosmos-screen .cosmos-desc,.cosmos-screen .cosmos-bottom,.cosmos-screen .cosmos-count{opacity:0;transition:opacity .9s ease}
-.cosmos-screen.shown .cosmos-word,.cosmos-screen.shown .cosmos-desc,.cosmos-screen.shown .cosmos-bottom,.cosmos-screen.shown .cosmos-count{opacity:1}
+/* ===== Главная / выбор формата: светлая сцена с персонажами Максима (js: CAST).
+   Персонажи стоят по эллипсу и крутятся каруселью, за ними огромное название формата, буквы собираются из случайных символов.
+   Цвет формата приходит в --cast (r,g,b) и красит название, активную кнопку, эллипс и точки. ===== */
+html:has(body.cast-on){background:#fff}
+body.cast-on{background:#fff;color:#111;color-scheme:light}
+body.cast-on>footer,body.cast-on #stage,body.cast-on #scene,body.cast-on #scene-bg,body.cast-on #snow,body.cast-on #garland{display:none}
+body.cast-on>header{display:none}
+body.cast-on{--hdr:0px}
+body.cast-on .brand{color:#111}
+body.cast-on .brand span{color:#8a8a8a}
+body.cast-on .pop-word{color:rgb(var(--cast,224,58,58));text-shadow:0 2px 10px rgba(255,255,255,.8)}
+body.cast-on .collection{background:#fff;border-color:rgba(0,0,0,.12);color:#111}
+.cast-screen{--cast:224,58,58;position:fixed;left:0;right:0;top:0;bottom:0;z-index:1;overflow:hidden;background:#fff;color:#111;text-align:center;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.cast-back{position:absolute;left:max(16px,env(safe-area-inset-left,0px));top:12px;z-index:30;color:#555}
+.cast-top{position:absolute;left:0;right:0;top:14px;z-index:30;display:flex;flex-direction:column;align-items:center;gap:12px;padding:0 12px}
+.cast-step{margin:0;font:500 12px/1.2 "Oswald","Arial Narrow",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#777}
+.cast-chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:1000px}
+.cast-chip{display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(0,0,0,.12);border-radius:999px;background:#fff;color:#111;padding:9px 16px;font:700 13px/1 "Oswald","Arial Narrow",sans-serif;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 2px 8px rgba(0,0,0,.05);transition:background .35s,border-color .35s,color .35s,box-shadow .35s,transform .15s}
+.cast-chip:hover{border-color:rgba(var(--cast),.6)}
+.cast-chip:active{transform:scale(.96)}
+.cast-chip[aria-selected="true"]{color:#fff;background:rgb(var(--cast));border-color:rgb(var(--cast));box-shadow:0 4px 16px rgba(var(--cast),.4)}
+/* огромное название формата: стоит за персонажами */
+.cast-word{position:absolute;left:8px;right:8px;top:var(--wtop,96px);z-index:1;margin:0;font:700 var(--wfs,160px)/.86 "Oswald","Arial Narrow",sans-serif;letter-spacing:-.005em;text-transform:uppercase;color:rgb(var(--cast));white-space:pre-line;overflow:hidden;transition:color .45s ease;pointer-events:none}
+.cast-stage{position:absolute;inset:0;z-index:2;pointer-events:none}
+.cast-item{position:absolute;left:50%;bottom:var(--floor,22%);width:0;height:0;will-change:transform,opacity;pointer-events:auto;cursor:pointer}
+.cast-item img{position:absolute;left:50%;bottom:0;height:var(--ch,60vh);width:auto;max-width:none;transform:translateX(-50%);filter:var(--f,none);-webkit-user-drag:none;user-select:none}
+.cast-item.is-soon img{filter:brightness(0) var(--f2,);opacity:.92}
+.cast-item.is-soon::after{content:"?";position:absolute;left:var(--qx,0px);bottom:calc(var(--ch,60vh)*var(--qy,.72));transform:translate(-50%,50%);font:700 calc(var(--ch,60vh)*.17)/1 "Oswald","Arial Narrow",sans-serif;color:#fff}
+.cast-item.is-front{cursor:default}
+/* белая дымка снизу: персонажи растворяются в фоне */
+.cast-fade{position:absolute;left:0;right:0;bottom:0;height:calc(var(--floor,22%) + var(--ch,60vh)*.3);z-index:3;pointer-events:none;background:linear-gradient(to top,#fff 0,#fff calc(var(--floor,22%) - var(--rh,60px)*.2),rgba(255,255,255,.75) calc(var(--floor,22%) + var(--ch,60vh)*.06),rgba(255,255,255,0))}
+/* светящийся эллипс под персонажами */
+.cast-ring{position:absolute;left:50%;bottom:calc(var(--floor,22%) - var(--rh,60px)*.55);z-index:4;width:var(--rw,70vw);height:var(--rh,60px);transform:translateX(-50%);border-radius:50%;pointer-events:none;
+  border:2px solid rgba(var(--cast),.5);background:radial-gradient(closest-side,rgba(255,255,255,.55),rgba(255,255,255,.35) 55%,rgba(var(--cast),.1) 80%,rgba(var(--cast),.24));box-shadow:0 0 26px rgba(var(--cast),.3),inset 0 0 30px rgba(var(--cast),.25);transition:border-color .45s,box-shadow .45s}
+.cast-bottom{position:absolute;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:20;display:flex;flex-direction:column;align-items:center;gap:12px;padding:0 12px}
+.cast-badge{position:absolute;left:50%;bottom:calc(var(--floor,22%) - var(--rh,60px)*.55 - 11px);z-index:20;transform:translateX(-50%);white-space:nowrap;margin:0;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid rgba(var(--cast),.45);color:rgb(var(--cast));font:700 11px/1 "Oswald","Arial Narrow",sans-serif;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 2px 10px rgba(var(--cast),.15);transition:color .45s,border-color .45s}
+.cast-go{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;background:#111;color:#fff;padding:15px 28px;font:700 15px/1 "Oswald","Arial Narrow",sans-serif;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 8px 24px rgba(0,0,0,.22);transition:transform .15s,background .2s}
+.cast-go:hover{background:#000;transform:translateY(-1px)}
+.cast-go:active{transform:scale(.97)}
+.cast-dots{display:flex;gap:6px}
+.cast-dots i{width:6px;height:6px;border-radius:3px;background:rgba(0,0,0,.15);transition:width .3s,background .3s}
+.cast-dots i.on{width:18px;background:rgb(var(--cast))}
+.cast-arrow{position:absolute;top:var(--ay,55%);z-index:20;width:44px;height:44px;margin-top:-22px;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid rgba(0,0,0,.12);background:rgba(255,255,255,.9);color:#111;font-size:20px;line-height:1;box-shadow:0 2px 10px rgba(0,0,0,.08);transition:border-color .2s,transform .15s}
+.cast-arrow:hover{border-color:rgb(var(--cast))}
+.cast-arrow:active{transform:scale(.94)}
+.cast-arrow.prev{left:max(16px,env(safe-area-inset-left,0px))}
+.cast-arrow.next{right:max(16px,env(safe-area-inset-right,0px))}
+/* появление и уход со сцены */
+.cast-screen .cast-word,.cast-screen .cast-stage,.cast-screen .cast-ring{transition:opacity .6s ease,transform .6s ease,color .45s ease}
+.cast-screen.leaving .cast-word{opacity:0;transform:translateY(-20px)}
+.cast-screen.leaving .cast-stage{opacity:0;transform:scale(1.06)}
+.cast-screen.leaving .cast-ring{opacity:0}
+@media (max-width:640px){
+  .cast-top{top:10px;gap:8px}.cast-step{font-size:11px;letter-spacing:.14em}
+  .cast-chips{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%}
+  .cast-chip{padding:9px 6px;font-size:clamp(12px,3.6vw,14px);letter-spacing:.03em;white-space:nowrap}
+  .cast-chip[data-chip="5"]{grid-column:1/-1;order:9}
+  .cast-arrow{display:none}
+  .cast-go{padding:14px 18px;font-size:14px;max-width:100%;white-space:nowrap}
+}
 .details-ask{text-align:center;max-width:620px;margin:6vh auto 0}
 .ask-buttons{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:28px}
 .ask-buttons .primary,.ask-buttons .secondary{width:min(100%,360px);font-size:17px;padding:16px 24px;border-radius:999px}
 .timeline-row.is-pause{opacity:.6}
 .timeline-row.is-warn .muted{color:#ffb35c}
-.cosmos-flash{position:fixed;inset:0;z-index:2147482000;pointer-events:none;background:radial-gradient(circle at 50% 44%,#fff,rgba(150,200,255,.85) 30%,rgba(0,0,0,.95) 75%);opacity:0;transition:opacity .4s}
-.cosmos-flash.on{opacity:1}
-@media (max-width:640px){.cosmos-count{display:none}.cosmos-word{top:auto;bottom:calc(max(16px,env(safe-area-inset-bottom,0px)) + 74px);transform:none}
-  .cosmos-top{top:10px;gap:8px}.cosmos-step{font-size:12px;letter-spacing:.12em}.cosmos-chips{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%}.cosmos-chip{padding:10px 6px;font-size:clamp(12.5px,3.8vw,15px);letter-spacing:.03em;white-space:nowrap}.cosmos-chip[data-chip="5"]{grid-column:1/-1;order:9}.cosmos-go{font-size:15px;padding:15px 16px;white-space:nowrap}.cosmos-go{min-width:0;width:100%}}
 .fo-ico{flex:none;font-size:26px;line-height:1;filter:drop-shadow(0 0 8px rgba(var(--fc,230,176,74),.55))}
 .format-option:hover,.format-option:focus-visible{border-color:rgb(var(--fc,230,176,74));box-shadow:0 0 0 1px rgb(var(--fc,230,176,74)),0 0 26px rgba(var(--fc,230,176,74),.4);transform:translateY(-2px)}
 
@@ -167,10 +199,17 @@ h1{background:linear-gradient(180deg,#fff6e0 10%,#f0c766 62%,#c8902e);-webkit-ba
 @keyframes bulb{0%,100%{filter:brightness(1)}50%{filter:brightness(1.35)}}
 @media (prefers-reduced-motion:reduce){#stage-inner,.beams i,.primary::after,.plan-dots span.on,#screen.enter>*,.options-grid.anim .option-card{animation:none}}
 
-/* Интро после выбора формата (js/hero.js): корпоратив — смокинг → Дед Мороз, день рождения — супергерой */
+/* Интро после выбора формата (js/hero.js): свадьба — агент 007, розовые буквы с золотым кантом (белая студия → тёмный фон с золотом), корпоратив — смокинг → Дед Мороз, день рождения — супергерой */
 body.intro-screen>header,body.intro-screen>main,body.intro-screen>footer{display:none}
 body:not(.intro-screen) .hero,.hero[hidden]{display:none}
 body.intro-screen.intro-snow #snow{z-index:4}   /* на новогоднем интро снег идёт поверх фото */
+#hero-wedding{background:#fff}
+.hero[data-palette="rose"] .hero-play{color:#fff;text-shadow:0 .07em 0 rgba(120,0,45,.7),0 0 .4em rgba(150,0,60,.35)}
+.hero[data-palette="rose"] .hero-play svg{filter:drop-shadow(0 .07em 0 rgba(120,0,45,.7))}
+.hero[data-palette="rose"] .hero-back{background:rgba(0,0,0,.08);color:#222}
+.hero[data-palette="rose"] .hero-hint span{background:rgba(0,0,0,.55)}
+.hero.is-static[data-palette="rose"] .hero-play{background:linear-gradient(180deg,#ff6fa6,#d6236a);border-color:#e9b23c}
+.hero[data-palette="rose"] .hero-static-words{font-family:"Shrikhand",serif;color:#ec3f86;-webkit-text-stroke:3px #e9b23c}
 .hero[data-palette="velvet"] .hero-play{color:#f3ead1;text-shadow:0 .07em 0 rgba(0,25,14,.75),0 0 .5em rgba(0,40,22,.5)}
 .hero[data-palette="velvet"] .hero-play svg{filter:drop-shadow(0 .07em 0 rgba(0,25,14,.75))}
 .hero-back{position:absolute;z-index:6;top:calc(14px + env(safe-area-inset-top,0px));left:max(14px,env(safe-area-inset-left,0px));padding:8px 14px;border:0;border-radius:999px;background:rgba(0,0,0,.35);color:#fff;font-size:14px}
@@ -193,18 +232,6 @@ body.intro-screen.intro-snow #snow{z-index:4}   /* на новогоднем и�
 .hero-hint svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;animation:hint-swipe 1.6s ease-in-out infinite}
 .hero.has-play:not(.is-touched) .hero-hint{opacity:1;transition-delay:calc(var(--play-delay,0s) + .6s)}
 @keyframes hint-swipe{0%,100%{transform:translateX(-4px)}50%{transform:translateX(4px)}}
-/* Занавес после PLAY: закрывается и разъезжается, открывая анкету */
-.curtain{position:fixed;inset:0;z-index:2147483646;pointer-events:none;display:none}
-.curtain.is-on{display:block}
-.curtain i{position:absolute;top:0;bottom:0;width:51%;background:
-  linear-gradient(180deg,rgba(0,0,0,.35),transparent 18%,transparent 80%,rgba(0,0,0,.4)),
-  repeating-linear-gradient(90deg,#5e0710 0,#a3121c 18px,#d42a33 30px,#a3121c 42px,#5e0710 60px);
-  box-shadow:0 0 40px rgba(0,0,0,.6);transition:transform .75s cubic-bezier(.7,0,.3,1)}
-.curtain i:first-of-type{left:0;transform:translateX(-102%)}
-.curtain i:last-of-type{right:0;transform:translateX(102%)}   /* of-type: последний ребёнок занавеса — ламбрекен <b>, а не штора */
-.curtain.is-closed i{transform:none}
-.curtain b{position:absolute;left:0;right:0;top:0;height:11%;background:repeating-radial-gradient(circle at 50% -40%,#7a0a14 0,#b8161f 30%,#7a0a14 60%);background-size:120px 100%;box-shadow:0 6px 18px rgba(0,0,0,.5);transform:translateY(-110%);transition:transform .5s ease}
-.curtain.is-closed b{transform:none}
 .hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;touch-action:pan-y;background:#b3121b}
 .hero-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;opacity:0;transition:opacity .9s ease}
 .hero.is-ready .hero-canvas{opacity:1}
@@ -391,11 +418,23 @@ dialog.fallback-open{display:block;position:fixed;inset:50% auto auto 50%;transf
   <div class="hero-hint" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M9 11V5a1.5 1.5 0 0 1 3 0v5m0-1a1.5 1.5 0 0 1 3 0v2m0-1a1.5 1.5 0 0 1 3 0v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-4.8-2.4L4 15.5a1.5 1.5 0 0 1 2.3-1.9L9 16"/></svg>Проведи по фото</span></div>
   <button class="hero-back" type="button" data-hero-back>← Формат</button>
 </section>
-<div class="curtain" id="curtain" aria-hidden="true"><i></i><i></i><b></b></div><header><button class="brand" id="home">МАКСИМ НИКИТКИН<span>ВЕДУЩИЙ ВАШЕГО ВЕЧЕРА</span></button><button class="collection" id="collection">Мой вечер <span id="count">0</span></button></header><canvas id="garland" aria-hidden="true"></canvas><main id="screen"></main><footer>Ваш выбор — пожелания к программе. Состав и время согласует исполнитель.<span class="footer-credit">Текстуры планет: <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope</a>, CC BY 4.0</span></footer><dialog id="all-dialog"><div class="dialog-head"><h2 id="all-title">Все варианты</h2><button class="icon" id="close-all" aria-label="Закрыть">×</button></div><p class="muted">В этом уровне можно выбрать только один конкурс. Новый выбор заменит предыдущий.</p><div id="all-items"></div><button class="primary" id="done-all">Готово</button></dialog><dialog id="review-dialog"><div class="dialog-head"><div><p class="eyebrow">Перед завершением</p><h2>Проверьте выбор</h2></div></div><div id="review-summary"></div><div class="dialog-actions"><button class="secondary" id="review-check">Проверить выбор</button><button class="primary" id="review-finish">Да, завершить</button></div></dialog><dialog id="draft-dialog"><div class="dialog-head"><div><p class="eyebrow">Сохранённая анкета</p><h2>Продолжить заполнение?</h2></div></div><p class="muted">В этом браузере сохранилась анкета и выбранная программа. Можно продолжить с сохранёнными данными или начать заново.</p><div class="dialog-actions"><button class="primary" id="draft-continue">Продолжить</button><button class="secondary" id="draft-reset">Начать заново</button></div></dialog><dialog id="item-dialog" aria-labelledby="item-title"><button id="close-item" aria-label="Закрыть">×</button><div id="item-body"></div></dialog><dialog id="confirm-dialog"><p id="confirm-text"></p><div class="dialog-actions"><button class="secondary" id="confirm-no">Отмена</button><button class="primary" id="confirm-yes">Да</button></div></dialog><div id="status" role="status" aria-live="polite"></div><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script src="js/hero.js?v=19"></script><script>'use strict';
+<section class="hero" id="hero-wedding" hidden aria-label="Максим Никиткин — свадьба" data-palette="rose" data-pack="assets/intro-data-wedding.js"
+  data-base="assets/max-007.jpg" data-reveal="assets/max-007-noir.jpg" data-mask="assets/max-007-cut.png" data-mask-reveal="assets/max-007-cut.png" data-plain-bg data-reveal-bg="#0b0805" data-layout="side" data-zoom="1.02" data-crop-top=".22"
+  data-focus-x="0.5" data-focus-y="0.25" data-face="0.17" data-auto="1.6"
+  data-font="Shrikhand" data-font-weight="400" data-words="SHOW,MAX,007,GO ON" data-stack data-ring-art="assets/rings-007.webp" data-ring-text="007" data-ring-h="0.95">
+  <canvas class="hero-canvas" aria-hidden="true"></canvas>
+  <button class="hero-play" type="button" aria-label="Играть: собрать свой вечер">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+    <span>PLAY</span>
+  </button>
+  <div class="hero-hint" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M9 11V5a1.5 1.5 0 0 1 3 0v5m0-1a1.5 1.5 0 0 1 3 0v2m0-1a1.5 1.5 0 0 1 3 0v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-4.8-2.4L4 15.5a1.5 1.5 0 0 1 2.3-1.9L9 16"/></svg>Проведи по фото</span></div>
+  <button class="hero-back" type="button" data-hero-back>← Формат</button>
+</section>
+<header><button class="brand" id="home">МАКСИМ НИКИТКИН<span>ВЕДУЩИЙ ВАШЕГО ВЕЧЕРА</span></button><button class="collection" id="collection">Мой вечер <span id="count">0</span></button></header><canvas id="garland" aria-hidden="true"></canvas><main id="screen"></main><footer>Ваш выбор — пожелания к программе. Состав и время согласует исполнитель.</footer><dialog id="all-dialog"><div class="dialog-head"><h2 id="all-title">Все варианты</h2><button class="icon" id="close-all" aria-label="Закрыть">×</button></div><p class="muted">В этом уровне можно выбрать только один конкурс. Новый выбор заменит предыдущий.</p><div id="all-items"></div><button class="primary" id="done-all">Готово</button></dialog><dialog id="review-dialog"><div class="dialog-head"><div><p class="eyebrow">Перед завершением</p><h2>Проверьте выбор</h2></div></div><div id="review-summary"></div><div class="dialog-actions"><button class="secondary" id="review-check">Проверить выбор</button><button class="primary" id="review-finish">Да, завершить</button></div></dialog><dialog id="draft-dialog"><div class="dialog-head"><div><p class="eyebrow">Сохранённая анкета</p><h2>Продолжить заполнение?</h2></div></div><p class="muted">В этом браузере сохранилась анкета и выбранная программа. Можно продолжить с сохранёнными данными или начать заново.</p><div class="dialog-actions"><button class="primary" id="draft-continue">Продолжить</button><button class="secondary" id="draft-reset">Начать заново</button></div></dialog><dialog id="item-dialog" aria-labelledby="item-title"><button id="close-item" aria-label="Закрыть">×</button><div id="item-body"></div></dialog><dialog id="confirm-dialog"><p id="confirm-text"></p><div class="dialog-actions"><button class="secondary" id="confirm-no">Отмена</button><button class="primary" id="confirm-yes">Да</button></div></dialog><div id="status" role="status" aria-live="polite"></div><script src="js/hero.js?v=27"></script><script>'use strict';
 // Корпоратив — по сценарию «Новогодний сценарий». Конкурс: [название, описание, тег, предупреждение, картинка].
 // Картинку указывать пятым элементом: путь к файлу, например 'img/kinolica.jpg'. Пока картинок нет — показывается заглушка.
 const corporateGroups=[
-{name:'Welcome-интерактив',tab:'Знакомство',description:'Лёгкий интерактив в начале вечера, пока гости собираются и знакомятся.',items:[
+{name:'Welcome',tab:'Welcome',description:'Лёгкий интерактив в начале вечера, пока гости собираются и знакомятся.',items:[
 ['Welcome-нетворкинг','Лёгкий интерактив с гостями в формате общения, а также навигация гостей по ключевым локациям на площадке.','Общение','','img/welcome-networking.webp'],
 ['Тайный Санта','Игра с анонимным обменом подарками. Каждый участник по жребию получает подарок от случайного коллеги, а коллегу, которому готовит подарок сам, держит в секрете.','Подарки','Подарки готовятся заранее.','img/tainyi-santa.webp'],
 ['Новогодние гонки','Баттл между мужчинами и женщинами, начальниками и подчинёнными или разными отделами. Команде нужно быстрее всех добраться до финиша, выполняя задания на логику, артистизм и скорость.\n\nРаунды:\n• 2 раунда — отгадать новогодний товар по отзыву\n• 1 раунд — новогодняя викторина (5 вопросов)\n• 2 раунда — отгадать новогодний трек по напеву\n• 2 раунда — угадать продолжение припева новогодней песни\n• 2 раунда — эмоционально станцевать, выполняя задание\n• 1 раунд — отгадать зашифрованные названия новогодних фильмов (3 шт.)\n\nДа победит сильнейший!','Командный баттл','','img/novogodnie-gonki.webp'],
@@ -405,7 +444,7 @@ const corporateGroups=[
 ['Новогодние челленджи','Участники делятся на две команды и по очереди выполняют забавные новогодние челленджи с экрана. Побеждает самая креативная, яркая и весёлая команда, которая задаст настроение в самом начале вечера.','Командами','','img/novogodnie-chellendzhi.webp'],
 ['Звуки года','Вспоминаем яркие события, мемы, тренды и фильмы уходящего года. Гости угадывают по звуку за 1, 3 или 5 секунд, какое событие загадано в каждой категории. Чем короче отрывок, по которому удалось угадать, тем больше баллов получает команда.','Угадай по звуку','','img/zvuki-goda.webp']
 ]},
-{name:'Командообразующий блок',tab:'Команда',description:'Персонализированные активности про ваш коллектив: узнать коллег с новой стороны и посмеяться вместе.',items:[
+{name:'Персонализированные интерактивы',tab:'Интерактивы',description:'Персонализированные активности про ваш коллектив: узнать коллег с новой стороны и посмеяться вместе.',items:[
 ['Квиз «Ты меня знаешь»','Профессиональный квиз — отличный способ объединить команду, проверить знания в своей сфере и сделать корпоратив увлекательным. В квизе можно использовать знакомые участникам темы, в том числе локальные шутки, над которыми традиционно смеётся весь коллектив.','Корпоративный квиз','','img/kviz-ty-menya-znaesh.webp'],
 ['Новогодний квиз','Нескучный и интерактивный способ подвести итоги года — викторина с вопросами на новогоднюю тематику.','Викторина','','img/novogodnii-kviz.webp'],
 ['Новогодний почтальон','Тёплый и весёлый интерактив, который превращает пожелания коллег в игру. Гости заранее пишут поздравления друг другу, ведущий раскладывает их по именным конвертам. На празднике участники открывают послания и пытаются угадать автора. Создаёт атмосферу единства, смеха и новогодней магии.','Поздравления','Поздравления собираются заранее.','img/pochtalon.webp'],
@@ -461,7 +500,7 @@ const corporateGroups=[
 ['Танцевальный автомат','На экране 3 рулетки: стиль танца, особенность и песня. Участники запускают автомат и танцуют под выпавшую комбинацию. Можно полностью настроить под ваш коллектив.','Рулетка','','img/tancevalnyi-avtomat.webp'],
 ['Танцевальная трилогия','Команды угадывают популярный танец по трём движениям на экране. Не угадавшей команде придётся научиться этому танцу.','Угадай танец','','img/tancevalnaya-trilogiya.webp']
 ]},
-{name:'Завершающий блок',tab:'Финал',description:'Караоке и яркое завершение вечера.',items:[
+{name:'Караоке баттлы',tab:'Караоке',description:'Караоке и яркое завершение вечера.',items:[
 ['Загадочное караоке + шокеры','Участники исполняют на выбор 6 песен, текст которых переделан нейросетью, а ключевые строчки зашифрованы. Нужно не просто спеть, но и угадать продолжение. За неверный ответ — небольшой разряд тока.','Караоке-загадка','Формат включает шокеры. Условия участия обсуждаются заранее.','img/zagadochnoe-karaoke.webp'],
 ['Актёрское караоке','Вместе со словами песни на экране появляются движения и действия. Нужно спеть и параллельно выполнить все задания. Побеждает команда, которая сделает это максимально командно и артистично.','Импровизация','','img/akterskoe-karaoke.webp'],
 ['Подставное караоке','Участники артистично исполняют известную песню под фонограмму: музыка звучит для гостей, а голос исполнителя незаметно записывается. После выступления все слышат настоящее исполнение. Море смеха гарантировано!','Сюрприз','','img/podstavnoe-karaoke.webp'],
@@ -552,7 +591,7 @@ const graduationFixed=[
 {min:5,title:'Финал',note:'Завершаем программу и прощаемся с выпускниками',end:true}];
 // День рождения — своя программа по сценарию Максима
 const birthdayGroups=[
-{name:'Про именинника и гостей',tab:'Про именинника',description:'Персонализированные интерактивы про виновника торжества и гостей: факты, фото, шутки и мемы.',items:[
+{name:'Персонализированные интерактивы',tab:'Интерактивы',description:'Персонализированные интерактивы про виновника торжества и гостей: факты, фото, шутки и мемы.',items:[
 ['Квиз «Ты меня знаешь»','Викторина про именинника: гости проверяют, насколько хорошо его знают, — вопросы о жизни, привычках, увлечениях, интересных историях и забавных фактах. Отличный способ вспомнить яркие моменты, узнать новое и ещё раз подчеркнуть, кому посвящён этот вечер!','Про именинника','','img/kviz-ty-menya-znaesh.webp'],
 ['Число Пи','Персонализированный интерактив про именинника на основе цифр из его жизни. Гости угадывают правильное число и узнают о виновнике торжества что-то новое.','Цифры и факты','','img/chislo-pi.webp'],
 ['Кинолица','Гости узнают популярный фильм по кадру, но лица главных героев заменены на лица ваших гостей. Весёлые комментарии из зала обеспечены!','Фото гостей','','img/kinolica.webp'],
@@ -603,7 +642,7 @@ const birthdayGroups=[
 ['Карты, деньги, два стола','Динамичный танцевальный баттл: в каждом туре команды играют несколько виртуальных раздач в карты. Проигравшая команда выполняет популярный танцевальный челлендж.','Карты и танцы','','img/karty-dengi.webp'],
 ['Танцевальный автомат','На экране 3 рулетки: стиль танца, особенность и песня. Участники запускают автомат и танцуют под выпавшую комбинацию. Можно полностью настроить под вашу компанию.','Рулетка','','img/tancevalnyi-avtomat.webp'],
 ['Танцевальная трилогия','Команды угадывают популярный танец по трём движениям на экране. Не угадавшей команде придётся научиться этому танцу.','Угадай танец','','img/tancevalnaya-trilogiya.webp']]},
-{name:'Завершающий блок',tab:'Финал',description:'Караоке, тосты и яркое завершение вечера.',items:[
+{name:'Финал вечера',tab:'Финал',description:'Караоке, тосты и яркое завершение вечера.',items:[
 ['Караоке-баттл «Меломан» + шумомер','Караоке с пропущенными словами: команды вспоминают слова и стараются петь громче соперников. Громкость измеряется шумомером.','Командное караоке','','img/meloman-shumomer.webp'],
 ['Загадочное караоке + шокеры','Участники исполняют на выбор 6 песен, текст которых переделан нейросетью, а ключевые строчки зашифрованы. Нужно не просто спеть, но и угадать продолжение. За неверный ответ — небольшой разряд тока.','Караоке-загадка','Формат включает шокеры. Условия участия обсуждаются заранее.','img/zagadochnoe-karaoke.webp'],
 ['Караоке поколений','Баттл взрослого и молодого поколения: команды открывают ячейки с караоке-заданиями. Хиты былых лет: Hi-Fi, Дима Билан, КиШ, Лолита, Звери. Современные: ICEGERGERT и Zivert, Ваня Дмитриенко, SQWOZ BAB, Sabi и Mia Boyka, Анна Немченко.','Хиты разных лет','','img/karaoke-pokolenii.webp'],
@@ -634,15 +673,15 @@ const FORMAT_LOOK={
   'Другое':{ico:'✨',rgb:'255,214,140',world:'sparkles',bg:'radial-gradient(circle at 50% 28%,#fff0c8 0,#e6b04a 40%,#5a3a10 74%,#140c04)',desc:'Расскажите идею — подберём формат вместе'}};
 // Программа (уровни и конкурсы) зависит от формата. Готовы корпоратив, выпускной и день рождения —
 // остальные форматы временно используют корпоративную. Чтобы задать свою: formatPrograms['Свадьба']={titles:[...],groups:[...]}.
-const corporateProgram={titles:['Знакомимся','Команда','Музыка','Шоу и игры','Танцы','Финал'],groups:corporateGroups,fixed:corporateFixed};
+const corporateProgram={titles:['Welcome','Персонализированные интерактивы','Музыкальные активности','Игры из популярных шоу','Танцевальные баттлы','Караоке баттлы'],groups:corporateGroups,fixed:corporateFixed};
 const graduationProgram={titles:['Знакомимся','Про выпускников','Музыка','Шоу и игры','Памятные моменты','Танцы','Караоке'],groups:graduationGroups,fixed:graduationFixed};
-const birthdayProgram={titles:['Про именинника','Музыка','Шоу и игры','Танцы','Финал'],groups:birthdayGroups,fixed:birthdayFixed};
+const birthdayProgram={titles:['Персонализированные интерактивы','Музыкальные активности','Игры из популярных шоу','Танцевальные баттлы','Финал вечера'],groups:birthdayGroups,fixed:birthdayFixed};
 const formatPrograms={'Корпоратив':corporateProgram,'Выпускной':graduationProgram,'День рождения':birthdayProgram};
 function programFor(f){return formatPrograms[f]||corporateProgram}
 let groups=corporateProgram.groups,titles=corporateProgram.titles,fixedPoints=corporateProgram.fixed;
 function applyFormat(){const p=programFor(state.eventType);groups=p.groups;titles=p.titles;fixedPoints=p.fixed||[];document.body.dataset.format=state.eventType||''}
 // Интро для формата (нет в списке — сразу к анкете)
-const INTROS={'Корпоратив':'hero-corp','День рождения':'hero-bday'};
+const INTROS={'Свадьба':'hero-wedding','Корпоратив':'hero-corp','День рождения':'hero-bday'};
 const introFor=f=>INTROS[f]?document.getElementById(INTROS[f]):null;
 const POP_WORDS=['Пушка','Бомба','Ракета','Огонь'];
 let popIndex=0;
@@ -790,15 +829,7 @@ function render(){
   SCENE.mode('drift');
   if(hero){if(window.HeroIntro)HeroIntro.mount(hero);hero.classList.remove('is-touched')}
   if(state.screen==='format'){
-    out=`<section class="cosmos-screen" id="cosmos-ui">${state.returnFromDetails?'<button class="link cosmos-back" data-action="back">← Назад</button>':''}
-      <div class="cosmos-top">
-        <p class="cosmos-step"><b>1</b>Выберите формат праздника</p>
-        <div class="cosmos-chips" role="tablist" aria-label="Формат мероприятия">${formats.map((f,i)=>`<button class="cosmos-chip" type="button" role="tab" data-chip="${i}">${esc(f)}</button>`).join('')}</div>
-      </div>
-      <h1 class="cosmos-word" id="dword" aria-live="polite"></h1>
-      <div class="cosmos-bottom">
-        <button class="primary cosmos-go" id="dgo" type="button">Продолжить →</button>
-      </div></section>`;
+    out=CAST.html(state.returnFromDetails);
   }
   if(state.screen==='details'&&!state.detailsOpen&&!state.returnFromDetails&&!detailsStarted()){
     out=`<section class="finish details-ask"><div class="back-row"><button class="link" data-action="back">← Назад</button></div><p class="eyebrow">Шаг 2 · О мероприятии</p><h1>Желаете заполнить информацию или пропустить?</h1><p class="muted">Дата, время, гости и пожелания помогут Максиму подготовиться. Займёт пару минут — а можно сразу перейти к выбору программы и заполнить потом.</p><div class="ask-buttons"><button class="primary" data-action="details-fill">Заполнить информацию</button><button class="secondary" data-action="begin-choice">Пропустить →</button></div></section>`;
@@ -873,8 +904,8 @@ function render(){
     if(state.screen==='finish'&&prevView&&!readOnlyMode)setTimeout(()=>{STAGE.rain(2600);STAGE.burst(innerWidth/2,innerHeight*.32,90,1.5)},350)}
   prevView=state.screen;prevGrid=state.screen==='play'?state.screen+':'+state.level:'';
   if(hero&&hero._relayout)setTimeout(hero._relayout,0);
-  document.body.classList.toggle('cosmos-on',state.screen==='format');
-  if(state.screen==='format')COSMOS.mount();
+  document.body.classList.toggle('cast-on',state.screen==='format');
+  if(state.screen==='format')CAST.mount();
 }
 function itemHTML(id){const [g,i]=id.split('-').map(Number),x=groups[g].items[i],on=state.selected.has(id);return `<p class="tag">${esc(x[2])}</p><h2 id="item-title">${esc(x[0])}</h2><p class="item-desc">${esc(x[1])}</p>${x[3]?`<p class="notice">${esc(x[3])}</p>`:''}<button class="primary" data-item-toggle="${id}" aria-pressed="${on}">${on?'✓ В вашей программе':'+ Хочу в программу'}</button>`}
 function openItem(id){if(!valid(id))return;$('item-body').innerHTML=itemHTML(id);openModal('item-dialog')}
@@ -1024,14 +1055,8 @@ function closeAll(){closeModal('all-dialog')}
 $('close-all').onclick=$('done-all').onclick=closeAll;
 $('all-dialog').addEventListener('close',()=>render());
 $('home').onclick=()=>go('format');
-// PLAY: занавес закрывается, за ним открывается анкета, занавес разъезжается
-function openCurtainTo(screen){
-  const c=$('curtain'),reduce=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-  if(reduce||!c){go(screen);return}
-  c.classList.add('is-on');void c.offsetWidth;c.classList.add('is-closed');
-  setTimeout(()=>{go(screen);setTimeout(()=>{c.classList.remove('is-closed');setTimeout(()=>c.classList.remove('is-on'),800)},250)},800);
-}
-document.querySelectorAll('.hero-play').forEach(b=>b.onclick=()=>{ensureMeta();openCurtainTo('details')});
+// PLAY: сразу к анкете (экран появляется плавно)
+document.querySelectorAll('.hero-play').forEach(b=>b.onclick=()=>{ensureMeta();go('details')});
 document.querySelectorAll('[data-hero-back]').forEach(b=>b.onclick=()=>go('format'));
 $('collection').onclick=()=>finishAttempt();
 $('review-check').onclick=()=>{const missing=unresolvedLevels();closeModal('review-dialog');if(missing.length)openLevel(missing[0]);else openLevel(0)};
@@ -1272,228 +1297,158 @@ const SCENE=(function(){
     explode(){const {cx,cy}=center();for(const p of P){const a=Math.atan2(p.y-cy,p.x-cx)+(Math.random()-.5)*.6,v=6+Math.random()*12;p.vx=Math.cos(a)*v;p.vy=Math.sin(a)*v}}
   };
 })();
-// ===== Выбор формата: космос. В центре вращается Земля, вокруг постепенно появляется Солнечная система =====
-// Текстуры планет: Solar System Scope (CC BY 4.0), папка assets/planets
-const COSMOS=(function(){
-  // У каждого формата своя планета; при выборе камера летит к ней
-  const PLANET_OF={'Свадьба':'venus_atmosphere','Корпоратив':'jupiter','Юбилей':'saturn','День рождения':'mars','Выпускной':'neptune','Частное мероприятие':'mercury','Другое':'uranus'};
-  const N=formats.length,reduce=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+// ===== Главная / выбор формата: персонажи Максима на светлой сцене =====
+// Персонажи стоят по эллипсу; выбранный формат поворачивает карусель так, что его персонаж выходит в центр.
+// Чтобы добавить персонажа: положите вырезанное фото (прозрачный фон, .webp) в assets/cast и пропишите его в CAST_PEOPLE,
+// затем укажите его у нужного формата в CAST_FORMATS (поле who). Формат без персонажа показывает силуэт «Новый персонаж — скоро».
+const CAST=(function(){
+  // h — высота относительно остальных (поясные и погрудные фото выравниваем по размеру головы)
+  // hx, hy — где голова на фото (доля ширины от центра, доля высоты снизу): туда ставим «?» у силуэта
+  const CAST_PEOPLE={
+    agent:{name:'Агент 007',src:'assets/cast/agent.webp',h:1,hx:-.08,hy:.82},
+    dzhentlmen:{name:'Джентльмен',src:'assets/cast/dzhentlmen.webp',h:1,hx:.02,hy:.8},
+    'ded-moroz':{name:'Дед Мороз',src:'assets/cast/ded-moroz.webp',h:1,hx:-.02,hy:.75},
+    tusovshik:{name:'Тусовщик',src:'assets/cast/tusovshik.webp',h:.86,hx:-.06,hy:.74},
+    geroy:{name:'Пипец',src:'assets/cast/geroy.webp',h:.86,hx:-.02,hy:.74}
+  };
+  // цвет формата (r,g,b); who — персонаж в центре; shape — чей силуэт показать, пока персонажа нет
+  const CAST_FORMATS={
+    'Свадьба':{rgb:'214,64,122',who:'agent'},
+    'Корпоратив':{rgb:'200,18,60',who:'ded-moroz'},
+    'Юбилей':{rgb:'176,128,32',shape:'dzhentlmen'},
+    'День рождения':{rgb:'70,160,40',who:'geroy'},
+    'Выпускной':{rgb:'40,76,204',shape:'agent'},
+    'Частное мероприятие':{rgb:'224,58,58',shape:'tusovshik'},
+    'Другое':{rgb:'108,58,214',shape:'ded-moroz'}
+  };
+  const N=formats.length,COPIES=2,SLOTS=N*COPIES,STEP=Math.PI*2/SLOTS;
+  const reduce=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   const GLYPHS='АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЭЮЯ0123456789#*+%';
-  const disk=location.protocol==='file:',small=Math.min(screen.width,screen.height)<700||(navigator.deviceMemory||8)<4;
-  const HI=['earth_daymap','earth_nightmap','earth_clouds','stars_milky_way'];     // у этих есть 4K-версия, на телефоне берём 2K
-  let idx=1,root=null,word=null,raf=0,scrT=0,entering=false,last=0,wheelAt=0,swipe=null,T=null,t0=0,seen=false,speed=1,dive=0,userMoved=false;
-  const ptr={x:0,y:0};
-  // ---- загрузка текстур: с сервера через blob (чтобы WebGL мог читать), с диска — из planets-pack.js ----
-  let pack=null;
-  const loadPack=()=>pack||(pack=new Promise(ok=>{const sc=document.createElement('script');sc.src='assets/planets/planets-pack.js';sc.onload=sc.onerror=()=>ok();document.head.appendChild(sc)}));
-  function tex(name,ext='jpg',srgb=true){
-    const THREE=window.THREE,t=new THREE.Texture();t.encoding=srgb?THREE.sRGBEncoding:THREE.LinearEncoding;t.anisotropy=8;t.ready=false;
-    const use=src=>{const img=new Image();img.onload=()=>{t.image=img;t.needsUpdate=true;t.ready=true};img.src=src};
-    if(disk)loadPack().then(()=>{const d=window.PLANET_DATA&&window.PLANET_DATA[name];if(d)use(d)});
-    else{const url=`assets/planets/${name}${small&&HI.includes(name)?'_2k':''}.${ext}`;fetch(url).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>use(URL.createObjectURL(b))).catch(()=>use(url))}
-    return t;
+  const ALT_SHAPE=['geroy','agent','ded-moroz','tusovshik','dzhentlmen'];
+  let idx=1,slot=1,root=null,word=null,items=[],rot=0,rotTo=0,raf=0,scrT=0,entering=false,last=0,wheelAt=0,swipe=null,G={};
+  const personOf=(f,copy)=>{const F=CAST_FORMATS[f]||{};if(F.who)return {p:CAST_PEOPLE[F.who],soon:false};
+    const k=copy?ALT_SHAPE[(formats.indexOf(f)+copy)%ALT_SHAPE.length]:(F.shape||'dzhentlmen');return {p:CAST_PEOPLE[k],soon:true}};
+  function build(){
+    const st=root.querySelector('.cast-stage');st.innerHTML='';items=[];
+    for(let s=0;s<SLOTS;s++){const f=formats[s%N],{p,soon}=personOf(f,Math.floor(s/N));
+      const el=document.createElement('div');el.className='cast-item'+(soon?' is-soon':'');el.dataset.slot=s;
+      el.style.setProperty('--qx',(p.hx*100).toFixed(1)+'%');el.style.setProperty('--qy',p.hy);
+      const img=new Image();img.src=p.src;img.alt=soon?'':p.name;img.decoding='async';img.draggable=false;el.appendChild(img);
+      el.onclick=()=>{if(s!==slot)go(s,true)};st.appendChild(el);items.push({el,img,p,s})}
   }
-  const glowTex=stops=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d'),gr=g.createRadialGradient(128,128,0,128,128,128);stops.forEach(([o,col])=>gr.addColorStop(o,col));g.fillStyle=gr;g.fillRect(0,0,256,256);return new window.THREE.CanvasTexture(g.canvas)};
-  function init(){
-    if(T||!window.THREE)return T;
-    try{
-      const THREE=window.THREE,V=(x,y,z)=>new THREE.Vector3(x,y,z),canvas=document.createElement('canvas');canvas.id='cosmos';canvas.setAttribute('aria-hidden','true');document.body.prepend(canvas);
-      const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,small?1.5:2));renderer.outputEncoding=THREE.sRGBEncoding;renderer.setClearColor(0x000000,1);
-      const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(35,1,.1,800);
-      // небо — настоящая карта звёзд и Млечного Пути
-      const sky=new THREE.Mesh(new THREE.SphereGeometry(400,64,32),new THREE.MeshBasicMaterial({map:tex('stars_milky_way'),side:THREE.BackSide,transparent:true,opacity:0,depthWrite:false}));
-      sky.rotation.set(.3,0,.5);scene.add(sky);
-      // Солнечная система: Солнце, орбиты, планеты, пояс астероидов. Где кто стоит — считает layoutSystem() под размер экрана
-      const system=new THREE.Group();scene.add(system);
-      // Солнце: живая поверхность, корона, свечение; оно же — источник света для планет
-      const sun=new THREE.Group();system.add(sun);
-      const sunMat=new THREE.MeshBasicMaterial({map:tex('sun'),transparent:true,opacity:0});
-      const sunMesh=new THREE.Mesh(new THREE.SphereGeometry(1,64,48),sunMat);sun.add(sunMesh);
-      const corona=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex([[0,'rgba(255,245,220,1)'],[.3,'rgba(255,200,110,.6)'],[.55,'rgba(255,140,50,.18)'],[1,'rgba(255,90,20,0)']]),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:0}));corona.scale.setScalar(3.6);sun.add(corona);
-      const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex([[0,'rgba(255,190,110,.4)'],[.5,'rgba(255,130,60,.08)'],[1,'rgba(255,90,30,0)']]),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:0}));halo.scale.setScalar(11);sun.add(halo);
-      const sunLight=new THREE.PointLight(0xfff2dc,0,0,0);system.add(sunLight);
-      scene.add(new THREE.AmbientLight(0x1a2233,.35));
-      const orbitMat=new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:0,depthWrite:false}),orbits=new THREE.Group();system.add(orbits);
-      // планеты: имя, подпись, видимый размер (доля полувысоты экрана), скорость по орбите
-      const DEF=[['mercury','Меркурий',.035,4.1],['venus_atmosphere','Венера',.05,1.6],['mars','Марс',.045,.53],['jupiter','Юпитер',.12,.084],['saturn','Сатурн',.095,.034],['uranus','Уран',.068,.012],['neptune','Нептун',.062,.006]];
-      const planets=DEF.map(([name,label,app,speed],i)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(1,96,64),new THREE.MeshStandardMaterial({map:tex(name),roughness:1,metalness:0}));
-        const body=new THREE.Group(),g=new THREE.Group();body.add(m);g.add(body);g.scale.setScalar(.0001);system.add(g);
-        return{g,body,m,r:10,t:0,app,speed,i,name}});
-      const sat=planets.find(p=>p.name==='saturn'),ringTex=tex('saturn_ring','png');
-      const rg=new THREE.RingGeometry(1.25,2.35,128,1),pa=rg.attributes.position,uv=rg.attributes.uv,v3=new THREE.Vector3();
-      for(let k=0;k<uv.count;k++){v3.fromBufferAttribute(pa,k);uv.setXY(k,(v3.length()-1.25)/1.1,.5)}            // текстура кольца — по радиусу
-      const ring=new THREE.Mesh(rg,new THREE.MeshStandardMaterial({map:ringTex,transparent:true,side:THREE.DoubleSide,depthWrite:false,roughness:1}));ring.rotation.x=Math.PI/2-.5;ring.rotation.y=-.25;sat.body.add(ring);   // кольца раскрыты к зрителю
-      // пояс астероидов между Марсом и Юпитером
-      const beltN=1800,belt=new THREE.Points(new THREE.BufferGeometry(),new THREE.PointsMaterial({color:0xc8b8a8,size:.09,map:glowTex([[0,'rgba(255,255,255,1)'],[.4,'rgba(255,255,255,.6)'],[1,'rgba(255,255,255,0)']]),transparent:true,opacity:0,depthWrite:false}));
-      belt.geometry.setAttribute('position',new THREE.BufferAttribute(new Float32Array(beltN*3),3));belt.userData.seed=Array.from({length:beltN},()=>[Math.random(),Math.random()*Math.PI*2,(Math.random()-.5)]);system.add(belt);
-      // комета: голова и длинный светящийся хвост, пролетает время от времени
-      const comet=new THREE.Group(),tail=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:(()=>{const c=document.createElement('canvas');c.width=256;c.height=32;const g=c.getContext('2d'),gr=g.createLinearGradient(0,0,256,0);gr.addColorStop(0,'rgba(180,220,255,0)');gr.addColorStop(.85,'rgba(200,230,255,.55)');gr.addColorStop(1,'rgba(255,255,255,1)');g.fillStyle=gr;g.beginPath();g.moveTo(0,16);g.lineTo(256,4);g.lineTo(256,28);g.closePath();g.fill();return new THREE.CanvasTexture(c)})(),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
-      tail.scale.set(9,.5,1);tail.position.x=-4.5;comet.add(tail);
-      const head=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex([[0,'rgba(255,255,255,1)'],[.25,'rgba(200,230,255,.6)'],[1,'rgba(150,200,255,0)']]),blending:THREE.AdditiveBlending,depthWrite:false}));head.scale.setScalar(1.2);comet.add(head);
-      comet.visible=false;scene.add(comet);
-      // Земля: днём — фото поверхности, ночью — огни городов; облака отдельным слоем, голубая дымка атмосферы
-      const earth=new THREE.Group();scene.add(earth);
-      const sunDir=V(-1,.15,.3).normalize();                                  // свет слева: справа ночная сторона с огнями городов
-      const earthMat=new THREE.ShaderMaterial({uniforms:{day:{value:tex('earth_daymap','jpg',false)},night:{value:tex('earth_nightmap','jpg',false)},sunDir:{value:sunDir}},
-        vertexShader:'varying vec2 vUv;varying vec3 vN;void main(){vUv=uv;vN=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
-        fragmentShader:'uniform sampler2D day;uniform sampler2D night;uniform vec3 sunDir;varying vec2 vUv;varying vec3 vN;void main(){float d=dot(normalize(vN),sunDir);float m=smoothstep(-.15,.25,d);vec3 dc=texture2D(day,vUv).rgb*(.06+1.08*clamp(d+.08,0.,1.));vec3 nc=texture2D(night,vUv).rgb*vec3(1.,.82,.55)*1.5;gl_FragColor=vec4(mix(nc,dc,m),1.);}'});
-      const ER=1.7,earthMesh=new THREE.Mesh(new THREE.SphereGeometry(ER,128,96),earthMat);earthMesh.rotation.z=.41;earth.add(earthMesh);
-      const cloudMat=new THREE.MeshStandardMaterial({color:0xffffff,alphaMap:tex('earth_clouds','jpg',false),transparent:true,depthWrite:false,roughness:1});
-      const clouds=new THREE.Mesh(new THREE.SphereGeometry(ER*1.012,128,96),cloudMat);clouds.rotation.z=.41;earth.add(clouds);
-      const earthLight=new THREE.DirectionalLight(0xffffff,1.6);earthLight.position.copy(sunDir).multiplyScalar(20);scene.add(earthLight);   // освещает облака с той же стороны, что и день
-      const atmo=new THREE.Mesh(new THREE.SphereGeometry(ER*1.09,64,48),new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.BackSide,blending:THREE.AdditiveBlending,uniforms:{sunDir:{value:sunDir}},
-        vertexShader:'varying vec3 vN;varying vec3 vP;varying vec3 vW;void main(){vN=normalize(normalMatrix*normal);vW=normalize(mat3(modelMatrix)*normal);vec4 p=modelViewMatrix*vec4(position,1.0);vP=p.xyz;gl_Position=projectionMatrix*p;}',
-        fragmentShader:'uniform vec3 sunDir;varying vec3 vN;varying vec3 vP;varying vec3 vW;void main(){float f=pow(clamp(.78-dot(normalize(-vP),vN),0.,1.),2.6);float lit=.25+.75*smoothstep(-.4,.4,dot(vW,sunDir));gl_FragColor=vec4(.35,.62,1.,1.)*f*lit*2.2;}'}));
-      earth.add(atmo);
-      const moon=new THREE.Mesh(new THREE.SphereGeometry(.42,48,32),new THREE.MeshStandardMaterial({map:tex('moon'),roughness:1}));moon.scale.setScalar(.0001);scene.add(moon);
-      T={THREE,renderer,scene,camera,canvas,sky,system,sun,sunMat,corona,halo,sunLight,orbitMat,orbits,planets,belt,comet,earth,earthMesh,clouds,moon,ER,zFar:11,zNear:5,phone:false,earthY:0,moonA:2.2,cometT:-1,cometNext:9,free:null,viewY:null,camPos:new THREE.Vector3(0,0,5),camLook:new THREE.Vector3(),focus:null,focusDir:new THREE.Vector3(),camRel:new THREE.Vector3(),lookRel:new THREE.Vector3()};
-      resize();
-    }catch(e){console.error('cosmos:',e);T=null}
-    return T;
+  // размеры сцены: высота персонажа, ширина эллипса, размер и место названия
+  function layout(){
+    if(!root)return;const W=root.clientWidth,H=root.clientHeight,phone=W<640;
+    const top=root.querySelector('.cast-top').getBoundingClientRect().bottom-root.getBoundingClientRect().top;
+    const rh=Math.max(40,Math.min(110,W*(phone?.16:.075)));                  // высота эллипса
+    const floor=root.querySelector('.cast-bottom').offsetHeight+(phone?14:18)+rh*.55+(phone?16:22);                                         // где «пол» под персонажами
+    const ch=Math.max(160,Math.min((H-top-floor)*(phone?.86:.8),W*(phone?.95:.3)));   // высота центрального персонажа
+    G={W,H,phone,floor,ch,rx:Math.min(W*(phone?.6:.4),ch*(phone?1.15:2.1)),ry:ch*.07,top};
+    root.style.setProperty('--floor',floor+'px');root.style.setProperty('--ch',ch+'px');
+    root.style.setProperty('--rw',Math.min(W*.92,G.rx*2.3)+'px');root.style.setProperty('--rh',rh+'px');
+    root.style.setProperty('--ay',(H-floor-ch*.45)+'px');
+    root.style.setProperty('--wtop',(top+(phone?10:6))+'px');fitWord();
   }
-  function resize(){
-    if(!T)return;const W=innerWidth,H=innerHeight,asp=W/H,phone=W<640;T.phone=phone;
-    T.renderer.setSize(W,H,false);T.camera.aspect=asp;
-    const tan=Math.tan(17.5*Math.PI/180),visH=Math.max((T.ER*2)/(phone?.56:.5)/asp,(T.ER*2)/(phone?.32:.52));    // Земля ~ половина высоты (на телефоне — почти вся ширина)
-    T.zFar=(visH/2)/tan;T.zNear=T.ER/(.62*tan);
-    T.earthY=phone?visH*.04:visH*.04;
-    T.camera.updateProjectionMatrix();layoutSystem(tan,asp,phone);if(word)fitWord();measureFree();
-  }
-  // свободная полоса экрана между кнопками форматов и названием — туда ставим планету (телефон)
-  function measureFree(){
-    if(!T||!root||!word)return;
-    const top=root.querySelector('.cosmos-top').getBoundingClientRect().bottom,bot=word.getBoundingClientRect().top;
-    T.free=bot-top>60?{y:(top+bot)/2,h:bot-top}:null;
-  }
-  // Солнце и планеты ставим в заданные места экрана: луч из камеры через точку экрана пересекаем с плоскостью орбит.
-  // Так каждая планета сидит на своей круговой орбите вокруг Солнца, а на экране — там, где не мешает тексту.
-  function layoutSystem(tan,asp,phone){
-    const THREE=T.THREE,C=new THREE.Vector3(0,T.earthY,T.zFar),a=.3,e1=new THREE.Vector3(1,0,0),e2=new THREE.Vector3(0,Math.sin(a),-Math.cos(a)),n=new THREE.Vector3(0,Math.cos(a),Math.sin(a));
-    const sunAt=phone?[-1.05,.92]:[-1,.05],zS=-22,dS=T.zFar-zS;
-    const S=new THREE.Vector3(sunAt[0]*dS*tan*asp,T.earthY+sunAt[1]*dS*tan,zS);
-    const spots=phone?[[-.88,.22],[.88,.18],[-.86,-.12],[.86,-.16],[-.84,-.86],[.84,-.86],[.9,.45]]   // телефон: над Землёй и между названием и кнопкой
-                     :[[-.8,-.32],[-.58,-.62],[.32,-.8],[.74,-.5],[.84,.42],[.5,.62],[.18,.8]];
-    const solved=spots.map(([nx,ny])=>{const d=new THREE.Vector3(nx*tan*asp,ny*tan,-1),t=S.clone().sub(C).dot(n)/d.dot(n),P=C.clone().addScaledVector(d,t),q=P.clone().sub(S);
-      return{r:Math.hypot(q.dot(e1),q.dot(e2)),th:Math.atan2(q.dot(e2),q.dot(e1)),dist:T.zFar-P.z}}).sort((x,y)=>x.r-y.r);   // ближние к Солнцу — внутренние планеты
-    T.S=S;T.e1=e1;T.e2=e2;T.at=(r,t)=>S.clone().addScaledVector(e1,r*Math.cos(t)).addScaledVector(e2,r*Math.sin(t));
-    const k=phone?.6:1;
-    T.planets.forEach((p,i)=>{const o=solved[i];p.r=o.r;p.t=o.th;p.body.scale.setScalar(p.app*k*o.dist*tan)});
-    T.sun.position.copy(S);T.sun.scale.setScalar((phone?.26:.42)*dS*tan);T.sunLight.position.copy(S);
-    // орбиты: окружности через каждую планету (+ орбита Земли между Венерой и Марсом)
-    while(T.orbits.children.length){const o=T.orbits.children.pop();o.geometry.dispose()}
-    const radii=[...solved.map(o=>o.r),(solved[1].r+solved[2].r)/2];
-    radii.forEach(r=>{const pts=[];for(let j=0;j<=320;j++)pts.push(T.at(r,j/320*Math.PI*2));T.orbits.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),T.orbitMat))});
-    // пояс астероидов — между Марсом и Юпитером
-    const r0=solved[2].r,r1=solved[3].r,pos=T.belt.geometry.attributes.position;
-    T.belt.userData.seed.forEach(([u,th,h],j)=>{const r=r0+(r1-r0)*(.3+u*.4),p=T.at(r,th);p.y+=h*.25;pos.setXYZ(j,p.x,p.y,p.z)});pos.needsUpdate=true;
-    T.belt.material.size=phone?.05:.09;
-  }
-  // ---- огромное слово ----
   function fitWord(){
-    // ширину самого длинного слова меряем настоящим шрифтом (Ж, Д, Ш шире средних букв)
     const g=fitWord.g||(fitWord.g=document.createElement('canvas').getContext('2d'));g.font='700 100px Oswald, "Arial Narrow", sans-serif';
-    const W=innerWidth,widest=Math.max(...formats[idx].toUpperCase().split(' ').map(w=>g.measureText(w).width/100));
-    const fs=Math.round(Math.min(W<640?92:200,(W-(W<640?24:160))/(widest*1.06)));
-    root.style.setProperty('--wfs',fs+'px');root.style.setProperty('--wh',(word.offsetHeight||fs)+'px');
+    const lines=formats[idx].toUpperCase().split(' '),widest=Math.max(...lines.map(w=>g.measureText(w).width/100));
+    const byW=(G.W-(G.phone?20:80))/(widest*1.04),byH=(G.H-G.top-G.floor)*.62/(lines.length*.86);
+    root.style.setProperty('--wfs',Math.round(Math.max(40,Math.min(G.phone?110:230,byW,byH)))+'px');
   }
   function scramble(text){
-    cancelAnimationFrame(scrT);const target=text.toUpperCase(),s0=performance.now(),dur=reduce?0:700;
+    cancelAnimationFrame(scrT);const target=text.toUpperCase(),s0=performance.now(),dur=reduce?0:750;
     const step=t=>{const p=dur?(t-s0)/dur:1;let out='';
       for(let i=0;i<target.length;i++){const ch=target[i];out+=ch===' '?'\n':(i/target.length<p*1.25-.15?ch:GLYPHS[Math.random()*GLYPHS.length|0])}
-      word.textContent=out;if(p<1)scrT=requestAnimationFrame(step);else{word.textContent=target.replace(' ','\n');root.style.setProperty('--wh',word.offsetHeight+'px');measureFree()}};
+      word.textContent=out;if(p<1)scrT=requestAnimationFrame(step);else word.textContent=target.replace(' ','\n')};
     scrT=requestAnimationFrame(step);
   }
+  // повернуть карусель к месту s (кратчайшим путём)
+  function go(s,user){
+    slot=((s%SLOTS)+SLOTS)%SLOTS;idx=slot%N;
+    let target=-slot*STEP;while(target-rotTo>Math.PI)target-=Math.PI*2;while(target-rotTo<-Math.PI)target+=Math.PI*2;rotTo=target;if(reduce)rot=rotTo;
+    paint();
+  }
+  // выбрать формат i: ищем ближайшее место с его персонажем
   function select(i,user){
-    idx=((i%N)+N)%N;const f=formats[idx],L=FORMAT_LOOK[f];if(user)userMoved=true;
+    i=((i%N)+N)%N;let best=i,bd=1e9;
+    for(let c=0;c<COPIES;c++){const s=i+c*N,d=Math.abs(Math.atan2(Math.sin(-s*STEP-rotTo),Math.cos(-s*STEP-rotTo)));if(d<bd){bd=d;best=s}}
+    go(best,user);
+  }
+  function paint(){
+    const f=formats[idx],F=CAST_FORMATS[f]||{rgb:'224,58,58'},{p,soon}=personOf(f,Math.floor(slot/N));
+    root.style.setProperty('--cast',F.rgb);document.body.style.setProperty('--cast',F.rgb);document.documentElement.style.setProperty('--tint',(FORMAT_LOOK[f]||{}).rgb||F.rgb);
     fitWord();scramble(f);
-    const go=$('dgo');if(go)go.textContent=`Выбрать «${f}» →`;measureFree();
+    root.querySelector('.cast-badge').textContent=soon?'Новый персонаж — скоро':'Персонаж: '+p.name;
+    root.querySelector('.cast-go').innerHTML=`Выбрать: ${esc(f)} <span aria-hidden="true">→</span>`;
     root.querySelectorAll('[data-chip]').forEach(b=>b.setAttribute('aria-selected',String(+b.dataset.chip===idx)));
-    root.querySelector(`[data-chip="${idx}"]`)?.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
-    document.documentElement.style.setProperty('--tint',L.rgb);SCENE.preview(f);
+    root.querySelectorAll('.cast-dots i').forEach((d,k)=>d.classList.toggle('on',k===idx));
+    if(!raf)raf=requestAnimationFrame(frame);
   }
   function enter(){
-    if(entering)return;entering=true;const f=formats[idx];
-    const fl=document.createElement('div');fl.className='cosmos-flash';document.body.appendChild(fl);
-    dive=reduce?0:.0001;                                                    // камера ныряет к Земле
-    setTimeout(()=>fl.classList.add('on'),reduce?0:450);
-    setTimeout(()=>{chooseFormat(f);entering=false;dive=0;setTimeout(()=>{fl.classList.remove('on');setTimeout(()=>fl.remove(),450)},150)},reduce?60:950);
+    if(entering)return;entering=true;const f=formats[idx];root.classList.add('leaving');
+    setTimeout(()=>{entering=false;chooseFormat(f)},reduce?60:520);
   }
-  const clamp=v=>Math.max(0,Math.min(1,v)),ease=v=>1-Math.pow(1-v,3),back=v=>{const c=1.7;return 1+(c+1)*Math.pow(v-1,3)+c*Math.pow(v-1,2)};
   function frame(t){
     raf=0;if(!root||!root.isConnected)return;
     const dt=Math.min(.05,(t-(last||t))/1000);last=t;
-    if(T&&!document.hidden){
-      // «рассвет»: сначала только Земля, потом звёзды, Солнце, орбиты и планеты одна за другой
-      const k=reduce?99:(t-t0)/1000*speed;
-      T.sky.material.opacity=clamp((k-.3)/1.8)*.9;
-      const sunK=clamp((k-1.4)/1.4);T.sunMat.opacity=sunK;T.corona.material.opacity=sunK;T.halo.material.opacity=sunK*.9;T.sunLight.intensity=2.2*sunK;
-      T.orbitMat.opacity=clamp((k-2.4)/1.6)*.2;
-      T.planets.forEach(p=>{const s=back(clamp((k-2.6-p.i*.32)/.9));p.g.scale.setScalar(Math.max(.0001,s));
-        p.t+=dt*p.speed*.004;p.g.position.copy(T.at(p.r,p.t));p.m.rotation.y+=dt*.15;p.m.visible=p.m.material.map.ready});
-      T.belt.material.opacity=clamp((k-3)/1.6)*.75;T.belt.rotation.y=0;
-      // комета: раз в 15–25 секунд пролетает по верхней части неба
-      if(!reduce&&k>4){T.cometNext-=dt;if(T.cometNext<=0&&T.cometT<0){T.cometT=0;T.cometNext=15+Math.random()*10;T.cometDir=Math.random()<.5?1:-1}}
-      if(T.cometT>=0){T.cometT+=dt/4;const c=T.comet,u=T.cometT,d=T.cometDir,z=-60,hh=(T.zFar-z)*Math.tan(17.5*Math.PI/180),hw=hh*T.camera.aspect;
-        c.visible=true;c.position.set(d*(-1.2+2.4*u)*hw,T.earthY+(.75-.25*u)*hh,z);c.rotation.z=d>0?-.1:Math.PI+.1;c.children[0].material.opacity=Math.sin(Math.min(1,u)*Math.PI);c.children[1].material.opacity=c.children[0].material.opacity;
-        if(u>=1){T.cometT=-1;c.visible=false}}
-      T.moonA+=dt*.12;const ms=back(clamp((k-2.2)/.9));T.moon.scale.setScalar(Math.max(.0001,ms));
-      T.moon.position.set(Math.cos(T.moonA)*2.9,T.earthY+Math.sin(T.moonA)*.5,Math.sin(T.moonA)*2.9);T.moon.visible=T.moon.material.map.ready;
-      if(k>1&&!root.classList.contains('shown'))root.classList.add('shown');
-      // Земля вращается
-      const spin=reduce?.02:.06;T.earthMesh.rotation.y+=dt*spin;T.clouds.rotation.y+=dt*(spin*1.25+.008);T.sun.children[0].rotation.y+=dt*.02;
-      T.earth.position.y=T.earthY;T.earthMesh.visible=T.earthMesh.material.uniforms.day.value.ready;
-      if(dive)dive+=dt;
-      // после «рассвета» (или сразу, если человек листает) камера летит к планете выбранного формата
-      const want=T.planets.find(p=>p.name===PLANET_OF[formats[idx]]);
-      if(want&&want!==T.focus&&userMoved){T.focus=want;
-        const P=want.g.position,over=new T.THREE.Vector3(0,T.earthY,T.zFar);
-        T.focusDir.copy(over).sub(P).normalize().lerp(T.S.clone().sub(P).normalize(),.3).normalize();
-        T.camRel.copy(T.camPos).sub(P);T.lookRel.copy(T.camLook).sub(P)}   // дальше камера летит относительно планеты — та движется по орбите   // смотрим чуть со стороны Солнца — видна освещённая половина
-      const tanH=Math.tan(17.5*Math.PI/180),tp=new T.THREE.Vector3(),tl=new T.THREE.Vector3();
-      if(T.focus){const P=T.focus.g.position,R=T.focus.body.scale.x*(T.focus.name==='saturn'?1.6:1);
-        // на телефоне планета занимает свободную полосу между кнопками форматов и названием
-        let d=R/((T.phone&&T.free?Math.min(.42,.78*T.free.h/innerHeight):.4)*tanH);if(dive)d*=1-.82*ease(clamp(dive/.9));
-        tp.copy(T.focusDir).multiplyScalar(d);tp.x+=ptr.x*d*.08;tp.y-=ptr.y*d*.05;
-        tl.set(0,T.phone?0:-.04*d*tanH,0)}
-      else{const intro=ease(clamp((k-.6)/2.8)),z=T.zNear+(T.zFar-T.zNear)*intro-(dive?ease(clamp(dive/.9))*(T.zFar-T.ER*1.15):0);
-        tp.set(ptr.x*.8,T.earthY-ptr.y*.5,z);tl.set(0,T.earthY,0)}
-      const f=1-Math.exp(-dt*(T.focus?1.6:7));
-      if(T.focus){const P=T.focus.g.position;T.camRel.lerp(tp,f);T.lookRel.lerp(tl,1-Math.exp(-dt*3.2));   // взгляд «цепляется» за планету быстрее, чем подлетает камера
-        T.camPos.copy(P).add(T.camRel);T.camLook.copy(P).add(T.lookRel)}
-      else{T.camPos.lerp(tp,f);T.camLook.lerp(tl,f)}
-      T.camera.position.copy(T.camPos);T.camera.lookAt(T.camLook);
-      // телефон: центр кадра сдвигаем в свободную полосу (плавно — высота названия меняется от формата к формату)
-      if(T.phone&&T.free){const Hh=innerHeight,y=Hh/2-T.free.y;T.viewY=T.viewY===null?y:T.viewY+(y-T.viewY)*f;T.camera.setViewOffset(innerWidth,Hh,0,T.viewY,innerWidth,Hh)}
-      else if(T.camera.view&&T.camera.view.enabled){T.camera.clearViewOffset();T.viewY=null}
-      T.renderer.render(T.scene,T.camera);
+    rot+=(rotTo-rot)*(1-Math.exp(-dt*7));if(Math.abs(rotTo-rot)<1e-4)rot=rotTo;
+    const time=t/1000;
+    for(const it of items){
+      const a=it.s*STEP+rot,c=Math.cos(a),sn=Math.sin(a);
+      const vis=Math.max(0,Math.min(1,(c+.2)/.5));                             // задняя половина круга скрыта
+      if(vis<=0){it.el.style.visibility='hidden';continue}
+      it.el.style.visibility='visible';
+      const k=(c+1)/2,sc=(.5+.5*Math.pow(k,1.6))*it.p.h;                        // ближе к центру — крупнее
+      const front=Math.max(0,Math.min(1,(c-.86)/.14));                          // цветной только центральный
+      const bob=reduce?0:Math.sin(time*1.3+it.s*1.7)*G.ch*.006;
+      const x=sn*G.rx,y=-(1-c)*G.ry*1.6+bob;
+      it.el.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${sc.toFixed(4)})`;
+      it.el.style.zIndex=String(Math.round(c*100)+100);
+      it.el.style.opacity=(vis*(.35+.65*Math.pow(k,1.2))).toFixed(3);
+      if(!it.el.classList.contains('is-soon'))it.el.style.setProperty('--f',`grayscale(${(1-front).toFixed(2)}) contrast(${(1-.1*(1-front)).toFixed(2)})`);
+      it.el.classList.toggle('is-front',it.s===slot&&Math.abs(rotTo-rot)<.02);
     }
-    raf=requestAnimationFrame(frame);
+    if(Math.abs(rotTo-rot)>1e-4||!reduce)raf=requestAnimationFrame(frame);
   }
-  // ---- управление ----
-  addEventListener('pointermove',e=>{ptr.x=e.clientX/innerWidth-.5;ptr.y=e.clientY/innerHeight-.5;
-    if(swipe&&Math.abs(e.clientX-swipe.x)>50&&Math.abs(e.clientX-swipe.x)>Math.abs(e.clientY-swipe.y)){select(idx+(e.clientX<swipe.x?1:-1),true);swipe=null}},{passive:true});
+  // ---- управление: стрелки, кнопки, колесо, свайп, клавиатура ----
   addEventListener('pointerdown',e=>{if(!root||!root.isConnected||entering||e.button>0)return;
-    if(e.target.closest('.cosmos-chip,.cosmos-back,.cosmos-credit,.cosmos-go,header,dialog'))return;
-    swipe={x:e.clientX,y:e.clientY}});
-  const stop=()=>{swipe=null};
-  addEventListener('pointerup',stop);addEventListener('pointercancel',stop);
+    if(e.target.closest('.cast-chip,.cast-back,.cast-go,.cast-arrow,header,dialog'))return;swipe={x:e.clientX,y:e.clientY}});
+  addEventListener('pointermove',e=>{if(swipe&&Math.abs(e.clientX-swipe.x)>50&&Math.abs(e.clientX-swipe.x)>Math.abs(e.clientY-swipe.y)){go(slot+(e.clientX<swipe.x?1:-1),true);swipe=null}},{passive:true});
+  const stop=()=>{swipe=null};addEventListener('pointerup',stop);addEventListener('pointercancel',stop);
   addEventListener('wheel',e=>{if(!root||!root.isConnected||entering||e.target.closest?.('dialog'))return;const v=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;if(Math.abs(v)<6)return;
-    e.preventDefault();const now=performance.now();if(now-wheelAt<450)return;wheelAt=now;select(idx+(v>0?1:-1),true)},{passive:false});
+    e.preventDefault();const now=performance.now();if(now-wheelAt<450)return;wheelAt=now;go(slot+(v>0?1:-1),true)},{passive:false});
   addEventListener('keydown',e=>{if(!root||!root.isConnected||entering||e.target.closest?.('input,textarea,select,dialog'))return;
-    if(e.key==='ArrowRight'||e.key==='ArrowDown'){select(idx+1,true);e.preventDefault()}else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){select(idx-1,true);e.preventDefault()}
+    if(e.key==='ArrowRight'){go(slot+1,true);e.preventDefault()}else if(e.key==='ArrowLeft'){go(slot-1,true);e.preventDefault()}
     else if(e.key==='Enter'&&!e.repeat&&!e.target.closest('button')){enter();e.preventDefault()}});
-  addEventListener('resize',()=>{if(root&&root.isConnected)resize()});
-  return{mount(){
-    root=$('cosmos-ui');if(!root)return;word=$('dword');
-    init();resize();
-    root.querySelectorAll('[data-chip]').forEach(b=>b.onclick=()=>select(+b.dataset.chip,true));$('dgo').onclick=enter;
-    userMoved=false;if(T){T.focus=null;T.camPos.set(0,T.earthY,T.zNear);T.camLook.set(0,T.earthY,0)}   // каждый показ начинается с Земли
-    const cur=formats.indexOf(state.eventType);select(cur>=0?cur:1);
-    if(!T)root.classList.add('shown');                                       // без 3D (нет интернета) — интерфейс сразу
-    speed=seen?2.5:1;seen=true;                                             // повторный показ — «рассвет» быстрее
-    t0=performance.now();last=0;if(!raf)raf=requestAnimationFrame(frame);
-  }};
+  addEventListener('resize',()=>{if(root&&root.isConnected){layout();if(!raf)raf=requestAnimationFrame(frame)}});
+  return{
+    // разметка экрана — вызывается из render()
+    html(back){return `<section class="cast-screen" id="cast-ui">${back?'<button class="link cast-back" data-action="back">← Назад</button>':''}
+      <div class="cast-top">
+        <p class="cast-step">Выберите формат праздника</p>
+        <div class="cast-chips" role="tablist" aria-label="Формат мероприятия">${formats.map((f,i)=>`<button class="cast-chip" type="button" role="tab" data-chip="${i}">${esc(f)}</button>`).join('')}</div>
+      </div>
+      <h1 class="cast-word" id="dword" aria-live="polite"></h1>
+      <div class="cast-stage" aria-hidden="true"></div>
+      <div class="cast-fade" aria-hidden="true"></div>
+      <div class="cast-ring" aria-hidden="true"></div>
+      <button class="cast-arrow prev" type="button" aria-label="Предыдущий формат">←</button>
+      <button class="cast-arrow next" type="button" aria-label="Следующий формат">→</button>
+      <p class="cast-badge"></p>
+      <div class="cast-bottom">
+        <button class="cast-go" id="dgo" type="button"></button>
+        <div class="cast-dots" aria-hidden="true">${formats.map(()=>'<i></i>').join('')}</div>
+      </div></section>`},
+    mount(){
+      root=$('cast-ui');if(!root)return;word=$('dword');build();
+      root.querySelectorAll('[data-chip]').forEach(b=>b.onclick=()=>select(+b.dataset.chip,true));
+      root.querySelector('.cast-arrow.prev').onclick=()=>go(slot-1,true);root.querySelector('.cast-arrow.next').onclick=()=>go(slot+1,true);
+      $('dgo').onclick=enter;entering=false;
+      layout();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(root&&root.isConnected)layout()});
+      const cur=formats.indexOf(state.eventType);slot=cur>=0?cur:1;idx=slot;rot=rotTo=-slot*STEP+(reduce?0:STEP*1.5);   // при появлении карусель «доезжает» до места
+      go(slot);last=0;
+    }
+  };
 })();
 // Пришли с интро по кнопке PLAY — сразу к выбору формата
 if(location.hash==='#play'&&!loadedFromLink){try{history.replaceState(null,'',location.pathname)}catch{}}
