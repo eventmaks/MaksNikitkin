@@ -128,6 +128,14 @@ body.cast-on .collection{background:#fff;border-color:rgba(0,0,0,.12);color:#111
 /* светящийся эллипс под персонажами */
 .cast-ring{position:absolute;left:50%;bottom:calc(var(--floor,22%) - var(--rh,60px)*.55);z-index:4;width:var(--rw,70vw);height:var(--rh,60px);transform:translateX(-50%);border-radius:50%;pointer-events:none;
   border:2px solid rgba(var(--cast),.5);background:radial-gradient(closest-side,rgba(255,255,255,.55),rgba(255,255,255,.35) 55%,rgba(var(--cast),.1) 80%,rgba(var(--cast),.24));box-shadow:0 0 26px rgba(var(--cast),.3),inset 0 0 30px rgba(var(--cast),.25);transition:border-color .45s,box-shadow .45s}
+.cast-logo{position:absolute;left:50%;bottom:var(--lb,30%);z-index:6;width:var(--lw,300px);aspect-ratio:1000/486;transform:translateX(calc(-50% + var(--lx,0px)));pointer-events:none;filter:drop-shadow(0 8px 16px rgba(0,0,0,.16))}
+.cast-logo img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .3s ease,transform .3s ease}
+.cast-logo .r{transform:scale(.5) rotate(-30deg)}
+.cast-logo .s{transform:translateX(35%)}
+.cast-logo.on img{opacity:1;transform:none}
+.cast-logo.on .r{transition:opacity .45s ease,transform .8s cubic-bezier(.2,.9,.3,1.3)}
+.cast-logo.on .s{transition:opacity .45s ease .25s,transform .7s cubic-bezier(.2,.9,.3,1.2) .25s}
+.cast-screen.leaving .cast-logo{opacity:0;transition:opacity .4s}
 .cast-bottom{position:absolute;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:20;display:flex;flex-direction:column;align-items:center;gap:12px;padding:0 12px}
 .cast-badge{position:absolute;left:50%;bottom:calc(var(--floor,22%) - var(--rh,60px)*.55 - 11px);z-index:20;transform:translateX(-50%);white-space:nowrap;margin:0;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid rgba(var(--cast),.45);color:rgb(var(--cast));font:700 11px/1 "Oswald","Arial Narrow",sans-serif;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 2px 10px rgba(var(--cast),.15);transition:color .45s,border-color .45s}
 .cast-go{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;background:#111;color:#fff;padding:15px 28px;font:700 15px/1 "Oswald","Arial Narrow",sans-serif;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 8px 24px rgba(0,0,0,.22);transition:transform .15s,background .2s}
@@ -1303,9 +1311,11 @@ const SCENE=(function(){
 // затем укажите его у нужного формата в CAST_FORMATS (поле who). Формат без персонажа показывает силуэт «Новый персонаж — скоро».
 const CAST=(function(){
   // h — высота относительно остальных (поясные и погрудные фото выравниваем по размеру головы)
+  // logo — знак рядом с персонажем, когда он в центре (кольца и семёрка — две картинки в одной рамке, появляются по очереди)
   // hx, hy — где голова на фото (доля ширины от центра, доля высоты снизу): туда ставим «?» у силуэта
   const CAST_PEOPLE={
-    agent:{name:'Агент 007',src:'assets/cast/agent.webp',h:1,hx:-.08,hy:.82},
+    agent:{name:'Агент 007',src:'assets/cast/agent.webp',h:1,hx:-.08,hy:.82,
+      logo:{rings:'assets/cast/agent-rings.webp',seven:'assets/cast/agent-7.webp'}},   // «007» рядом, когда он в центре
     dzhentlmen:{name:'Джентльмен',src:'assets/cast/dzhentlmen.webp',h:1,hx:.02,hy:.8},
     'ded-moroz':{name:'Дед Мороз',src:'assets/cast/ded-moroz.webp',h:1,hx:-.02,hy:.75},
     tusovshik:{name:'Тусовщик',src:'assets/cast/tusovshik.webp',h:.86,hx:-.06,hy:.74},
@@ -1325,7 +1335,7 @@ const CAST=(function(){
   const reduce=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   const GLYPHS='АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЭЮЯ0123456789#*+%';
   const ALT_SHAPE=['geroy','agent','ded-moroz','tusovshik','dzhentlmen'];
-  let idx=1,slot=1,root=null,word=null,items=[],rot=0,rotTo=0,raf=0,scrT=0,entering=false,last=0,wheelAt=0,swipe=null,G={};
+  let logo=null,idx=1,slot=1,root=null,word=null,items=[],rot=0,rotTo=0,raf=0,scrT=0,entering=false,last=0,wheelAt=0,swipe=null,G={};
   const personOf=(f,copy)=>{const F=CAST_FORMATS[f]||{};if(F.who)return {p:CAST_PEOPLE[F.who],soon:false};
     const k=copy?ALT_SHAPE[(formats.indexOf(f)+copy)%ALT_SHAPE.length]:(F.shape||'dzhentlmen');return {p:CAST_PEOPLE[k],soon:true}};
   function build(){
@@ -1347,7 +1357,12 @@ const CAST=(function(){
     root.style.setProperty('--floor',floor+'px');root.style.setProperty('--ch',ch+'px');
     root.style.setProperty('--rw',Math.min(W*.92,G.rx*2.3)+'px');root.style.setProperty('--rh',rh+'px');
     root.style.setProperty('--ay',(H-floor-ch*.45)+'px');
-    root.style.setProperty('--wtop',(top+(phone?10:6))+'px');fitWord();
+    root.style.setProperty('--wtop',(top+(phone?10:6))+'px');
+    const lw=phone?Math.min(W*.62,300):ch*.8;                                // ширина «007»
+    root.style.setProperty('--lw',lw+'px');
+    root.style.setProperty('--lx',(phone?0:-(ch*.684/2+lw/2)+ch*.1)+'px');
+    root.style.setProperty('--lb',(phone?floor-rh*.55+20:floor+ch*.2)+'px');
+    fitWord();
   }
   function fitWord(){
     const g=fitWord.g||(fitWord.g=document.createElement('canvas').getContext('2d'));g.font='700 100px Oswald, "Arial Narrow", sans-serif';
@@ -1379,6 +1394,8 @@ const CAST=(function(){
     root.style.setProperty('--cast',F.rgb);document.body.style.setProperty('--cast',F.rgb);document.documentElement.style.setProperty('--tint',(FORMAT_LOOK[f]||{}).rgb||F.rgb);
     fitWord();scramble(f);
     root.querySelector('.cast-badge').textContent=soon?'Новый персонаж — скоро':'Персонаж: '+p.name;
+    const lg=root.querySelector('.cast-logo');lg.classList.remove('on');logo=!soon&&p.logo||null;
+    if(logo){lg.querySelector('.r').src=logo.rings;lg.querySelector('.s').src=logo.seven}
     root.querySelector('.cast-go').innerHTML=`Выбрать: ${esc(f)} <span aria-hidden="true">→</span>`;
     root.querySelectorAll('[data-chip]').forEach(b=>b.setAttribute('aria-selected',String(+b.dataset.chip===idx)));
     root.querySelectorAll('.cast-dots i').forEach((d,k)=>d.classList.toggle('on',k===idx));
@@ -1408,6 +1425,7 @@ const CAST=(function(){
       if(!it.el.classList.contains('is-soon'))it.el.style.setProperty('--f',`grayscale(${(1-front).toFixed(2)}) contrast(${(1-.1*(1-front)).toFixed(2)})`);
       it.el.classList.toggle('is-front',it.s===slot&&Math.abs(rotTo-rot)<.02);
     }
+    root.querySelector('.cast-logo').classList.toggle('on',!!logo&&!entering&&Math.abs(rotTo-rot)<.05);   // «007» — когда карусель остановилась
     if(Math.abs(rotTo-rot)>1e-4||!reduce)raf=requestAnimationFrame(frame);
   }
   // ---- управление: стрелки, кнопки, колесо, свайп, клавиатура ----
@@ -1432,6 +1450,7 @@ const CAST=(function(){
       <div class="cast-stage" aria-hidden="true"></div>
       <div class="cast-fade" aria-hidden="true"></div>
       <div class="cast-ring" aria-hidden="true"></div>
+      <div class="cast-logo" aria-hidden="true"><img class="r" alt="" draggable="false"><img class="s" alt="" draggable="false"></div>
       <button class="cast-arrow prev" type="button" aria-label="Предыдущий формат">←</button>
       <button class="cast-arrow next" type="button" aria-label="Следующий формат">→</button>
       <p class="cast-badge"></p>
